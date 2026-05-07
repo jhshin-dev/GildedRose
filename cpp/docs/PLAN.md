@@ -191,10 +191,10 @@ static const ItemUpdater& getUpdater(const std::string& name);
 - [x] 코드 검토 (사람)
 
 ### Phase 1 — 안전망: 단위 테스트 작성
-- [ ] `docs/phase-1-design.md` 작성
-- [ ] Design 문서 검토 (사람)
-- [ ] 구현: 일반/Aged Brie/Sulfuras/Backstage/Conjured(disabled) 테스트 작성
-- [ ] 코드 검토 (사람)
+- [x] `docs/phase-1-design.md` 작성
+- [x] Design 문서 검토 (사람)
+- [x] 구현: 일반/Aged Brie/Sulfuras/Backstage/Conjured(disabled) 테스트 작성
+- [x] 코드 검토 (사람)
 
 ### Phase 2 — 소규모 리팩토링: 가독성 개선
 - [ ] `docs/phase-2-design.md` 작성
