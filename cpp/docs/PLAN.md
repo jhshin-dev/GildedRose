@@ -185,10 +185,10 @@ static const ItemUpdater& getUpdater(const std::string& name);
 ## 진행 체크리스트
 
 ### Phase 0 — Golden Master Test
-- [ ] `docs/phase-0-design.md` 작성
-- [ ] Design 문서 검토 (사람)
-- [ ] 구현: golden_master.txt 생성 + GoldenMaster 테스트 추가
-- [ ] 코드 검토 (사람)
+- [x] `docs/phase-0-design.md` 작성
+- [x] Design 문서 검토 (사람)
+- [x] 구현: golden_master.txt 생성 + GoldenMaster 테스트 추가
+- [x] 코드 검토 (사람)
 
 ### Phase 1 — 안전망: 단위 테스트 작성
 - [ ] `docs/phase-1-design.md` 작성
