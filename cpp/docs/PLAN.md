@@ -203,10 +203,10 @@ static const ItemUpdater& getUpdater(const std::string& name);
 - [x] 코드 검토 (사람)
 
 ### Phase 3 — 중규모 리팩토링: 로직 분리
-- [ ] `docs/phase-3-design.md` 작성
-- [ ] Design 문서 검토 (사람)
-- [ ] 구현: quality 헬퍼 + 타입별 정적 함수 추출
-- [ ] 코드 검토 (사람)
+- [x] `docs/phase-3-design.md` 작성
+- [x] Design 문서 검토 (사람)
+- [x] 구현: quality 헬퍼 + 타입별 정적 함수 추출
+- [x] 코드 검토 (사람)
 
 ### Phase 4 — 대규모 리팩토링: 다형성 도입 + Conjured 구현
 - [ ] `docs/phase-4-design.md` 작성
