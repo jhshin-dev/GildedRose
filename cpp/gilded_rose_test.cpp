@@ -187,17 +187,17 @@ TEST_F(GildedRoseTest, BackstagePass_QualityMaxes50_In5DayRange) {
 // Conjured (Phase 4에서 활성화)
 // ------------------------------------------------------------
 
-TEST_F(GildedRoseTest, DISABLED_Conjured_QualityDecreasesBy2) {
+TEST_F(GildedRoseTest, Conjured_QualityDecreasesBy2) {
     auto item = updateOnce("Conjured Mana Cake", 5, 10);
     EXPECT_EQ(8, item.quality);
 }
 
-TEST_F(GildedRoseTest, DISABLED_Conjured_QualityDegradesTwiceAsFastAfterSellDate) {
+TEST_F(GildedRoseTest, Conjured_QualityDegradesTwiceAsFastAfterSellDate) {
     auto item = updateOnce("Conjured Mana Cake", 0, 10);
     EXPECT_EQ(6, item.quality);
 }
 
-TEST_F(GildedRoseTest, DISABLED_Conjured_QualityNeverNegative) {
+TEST_F(GildedRoseTest, Conjured_QualityNeverNegative) {
     auto item = updateOnce("Conjured Mana Cake", 5, 1);
     EXPECT_EQ(0, item.quality);
 }
