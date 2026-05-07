@@ -209,7 +209,7 @@ static const ItemUpdater& getUpdater(const std::string& name);
 - [x] 코드 검토 (사람)
 
 ### Phase 4 — 대규모 리팩토링: 다형성 도입 + Conjured 구현
-- [ ] `docs/phase-4-design.md` 작성
-- [ ] Design 문서 검토 (사람)
-- [ ] 구현: ItemUpdater 전략 패턴 + ConjuredUpdater + 테스트 활성화
-- [ ] 코드 검토 (사람)
+- [x] `docs/phase-4-design.md` 작성
+- [x] Design 문서 검토 (사람)
+- [x] 구현: ItemUpdater 전략 패턴 + ConjuredUpdater + 테스트 활성화
+- [x] 코드 검토 (사람)
