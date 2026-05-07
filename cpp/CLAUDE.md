@@ -53,7 +53,7 @@ OpenCppCoverage.exe --sources C:\reviewer\GildedRose\cpp --export_type=html:cove
 | Aged Brie | quality 매일 1 증가. sellIn < 0이면 추가 1 증가. 최대 50 |
 | Sulfuras, Hand of Ragnaros | sellIn, quality 변화 없음. quality는 항상 80 |
 | Backstage passes | sellIn > 10: +1, 6~10일: +2, 1~5일: +3. sellIn < 0이면 quality = 0 |
-| Conjured (미구현) | 일반 아이템의 2배 속도로 quality 감소 (요구사항에만 존재) |
+| Conjured | 이름이 "Conjured"로 시작하는 모든 아이템. sellIn > 0: quality −2. sellIn ≤ 0 업데이트 후: 추가 −2 (합계 −4). 최소 0 |
 
 quality는 0 미만이 될 수 없고 50을 초과할 수 없다(Sulfuras 제외).
 
@@ -66,7 +66,7 @@ NuGet 패키지 `gmock.1.11.0`을 사용하며, `packages\` 디렉토리에 포�
 ### 계획 문서
 
 - 전체 리팩토링 계획: `docs/PLAN.md`
-- Phase별 Design 문서: `docs/phase-N-design.md` (N = 1, 2, 3, 4)
+- Phase별 Design 문서: `docs/phase-N-design.md` (N = 0, 1, 2, 3, 4, 5)
 
 ### Phase별 작업 순서
 
