@@ -269,4 +269,4 @@ Phase 4에서 `ConjuredUpdater` 구현과 기본 테스트 3건(quality -2, 만�
 - [x] `docs/phase-5-design.md` 작성
 - [x] Design 문서 검토 (사람)
 - [x] 구현: 누락 테스트 추가 (구현 코드 변경 없음)
-- [ ] 코드 검토 (사람)
+- [x] 코드 검토 (사람)
