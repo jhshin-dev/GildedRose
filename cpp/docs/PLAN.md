@@ -21,6 +21,19 @@
 
 ## 단계별 계획
 
+### Phase 0 — Golden Master Test
+
+Release 빌드의 30일 시뮬레이션 출력을 스냅샷으로 고정한다.
+단위 테스트(Phase 1)가 검증하지 못하는 **의도치 않은 동작 변경**을 빌드 수준에서 감지하는 회귀 방지망이다.
+
+- `docs/golden_master.txt` — Release 빌드 출력 캡처 (신규)
+- `gilded_rose_test.cpp` — `GoldenMaster` 비교 테스트 1건 추가
+- `gilded_rose.cpp` / `main.cpp` — 변경 없음
+
+상세 설계: `docs/phase-0-design.md`
+
+---
+
 ### Phase 1 — 안전망: 단위 테스트 작성 (현재 구현 동결)
 
 리팩토링 전 현재 동작을 완전히 커버하는 테스트를 작성한다.
@@ -170,6 +183,12 @@ static const ItemUpdater& getUpdater(const std::string& name);
 ---
 
 ## 진행 체크리스트
+
+### Phase 0 — Golden Master Test
+- [ ] `docs/phase-0-design.md` 작성
+- [ ] Design 문서 검토 (사람)
+- [ ] 구현: golden_master.txt 생성 + GoldenMaster 테스트 추가
+- [ ] 코드 검토 (사람)
 
 ### Phase 1 — 안전망: 단위 테스트 작성
 - [ ] `docs/phase-1-design.md` 작성
