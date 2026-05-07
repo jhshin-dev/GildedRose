@@ -171,6 +171,57 @@ static const ItemUpdater& getUpdater(const std::string& name);
 
 ---
 
+### Phase 5 — Conjured 테스트 보강 및 동작 문서화
+
+Phase 4에서 `ConjuredUpdater` 구현과 기본 테스트 3건(quality -2, 만료 후 -4, 음수 방지)은 완료됐다.
+그러나 Conjured 고유의 경계 케이스와 이름 매칭 규칙이 테스트로 명시되지 않은 채 코드에만 묻혀 있다.
+이 Phase는 구현 변경 없이 **테스트와 문서**만 추가해 Conjured 동작을 완전히 명문화한다.
+
+#### 5-1. 동작 명세 문서화
+
+`docs/phase-5-design.md`에 Conjured 규칙을 빠짐없이 기술한다.
+
+| 케이스 | 입력 (sellIn, quality) | 기대 quality |
+|---|---|---|
+| 평상시 2 감소 | 5, 10 | 8 |
+| sellIn 만료 전날 (sellIn=1) | 1, 10 | 8, sellIn=0 |
+| 만료 당일 (sellIn=0) → 만료 후 4 감소 | 0, 10 | 6 |
+| 만료 후 (sellIn=-1) → 4 감소 | -1, 10 | 6 |
+| quality 1 → 음수 방지 | 5, 1 | 0 |
+| quality 2, 만료 당일 → 음수 방지 | 0, 2 | 0 |
+| quality 3, 만료 당일 → 음수 방지 | 0, 3 | 0 |
+| quality 0 → 변화 없음 | 5, 0 | 0 |
+| quality 50 → 정상 감소 | 5, 50 | 48 |
+
+#### 5-2. 이름 매칭 규칙 명세
+
+`getUpdater()`의 `rfind("Conjured", 0) == 0` 매칭 방식을 명문화한다.
+
+| 아이템 이름 | Updater |
+|---|---|
+| `"Conjured Mana Cake"` | ConjuredUpdater |
+| `"Conjured Item"` | ConjuredUpdater |
+| `"Conjured"` (이름 자체) | ConjuredUpdater |
+| `"conjured Mana Cake"` (소문자) | NormalUpdater — 대소문자 구분 |
+| `"Not Conjured"` | NormalUpdater — prefix 불일치 |
+
+#### 5-3. 누락 테스트 추가
+
+아래 케이스에 대한 `TEST_F`를 `gilded_rose_test.cpp`에 추가한다.
+
+- 경계값: `sellIn=1`, `sellIn=-1`, `quality=0`, `quality=50`, `quality=2/3/1` (만료 당일)
+- 이름 매칭: `"Conjured"` 단독, `"Conjured Item"`, `"Conjured Sword"`, `"conjured"` (NormalUpdater 확인)
+- 다중 업데이트: 만료 전후 전환 시 2회 연속 `updateQuality()`
+
+#### 5-4. 완료 조건
+
+- [ ] `docs/phase-5-design.md` 작성 (규칙 표 + 이름 매칭 표 + 테스트 케이스 목록)
+- [ ] 누락 테스트 추가 — 모든 신규 테스트 GREEN
+- [ ] `gilded_rose.cpp` 변경 없음 (구현 동결)
+- [ ] `gilded_rose.h` 변경 없음
+
+---
+
 ## 각 Phase 작업 프로세스
 
 각 Phase는 아래 순서를 반드시 따른다.
@@ -213,3 +264,9 @@ static const ItemUpdater& getUpdater(const std::string& name);
 - [x] Design 문서 검토 (사람)
 - [x] 구현: ItemUpdater 전략 패턴 + ConjuredUpdater + 테스트 활성화
 - [x] 코드 검토 (사람)
+
+### Phase 5 — Conjured 테스트 보강 및 동작 문서화
+- [x] `docs/phase-5-design.md` 작성
+- [x] Design 문서 검토 (사람)
+- [x] 구현: 누락 테스트 추가 (구현 코드 변경 없음)
+- [ ] 코드 검토 (사람)
